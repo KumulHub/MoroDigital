@@ -1,24 +1,862 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081629">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081629">
 
-  <meta name="description" content="Moro Digital is a Papua New Guinea technology and digital solutions business providing IT support, computer maintenance, networking, cybersecurity, data management, AI and technology consultancy.">
+<meta name="description" content="Moro Digital is a Papua New Guinea technology and digital solutions business providing IT support, computer maintenance, networking, cybersecurity, data management, AI and technology consultancy.">
 
-  <meta name="keywords" content="Moro Digital, Papua New Guinea, IT Services, Computer Repair, Networking, Cybersecurity, Data Management, Artificial Intelligence, Cloud Solutions">
+<meta name="keywords" content="Moro Digital, Papua New Guinea, IT Services, Computer Repair, Networking, Cybersecurity, Data Management, Artificial Intelligence, Cloud Solutions">
 
-  <meta name="author" content="Sakias Moro">
+<meta name="author" content="Sakias Moro">
 
-  <title>Moro Digital | Technology, Data & Innovation</title>
+<meta property="og:title" content="Moro Digital | Technology, Data & Innovation">
+<meta property="og:description" content="Empowering Papua New Guinea through technology, data management and digital innovation.">
+<meta property="og:type" content="website">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Moro Digital | Technology, Data & Innovation</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #081629;
+  --navy-light: #10243c;
+  --gold: #d6ad55;
+  --white: #ffffff;
+  --light: #f4f7fb;
+  --text: #263548;
+  --muted: #718096;
+  --border: #e4eaf1;
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background: white;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.25;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1140px, 90%);
+  margin: auto;
+}
+
+/* HEADER */
+
+.header {
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav-wrap {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 155px;
+  max-height: 58px;
+  object-fit: contain;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.navigation a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d8e0ec;
+  transition: .3s;
+}
+
+.navigation a:hover {
+  color: var(--gold);
+}
+
+.navigation .nav-button {
+  padding: 11px 19px;
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 6px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: white;
+  margin: 6px 0;
+}
+
+/* HERO */
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 110px 0 105px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  right: -150px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214,173,85,.16), transparent 70%);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #42c98b;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+
+.hero h1 {
+  font-size: clamp(37px, 5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  max-width: 680px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+  display: block;
+}
+
+.hero-description {
+  color: #b8c5d6;
+  font-size: 16px;
+  max-width: 580px;
+  margin: 25px 0 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-gold:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid #718096;
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-caption {
+  margin-top: 48px;
+  color: #a6b4c6;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.caption-line {
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+/* HERO GRAPHIC */
+
+.hero-graphic {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.graphic-circle {
+  position: absolute;
+  border: 1px solid rgba(214,173,85,.25);
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 300px;
+  height: 300px;
+}
+
+.circle-two {
+  width: 230px;
+  height: 230px;
+}
+
+.circle-three {
+  width: 155px;
+  height: 155px;
+}
+
+.graphic-core {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #173554, #0b1c30);
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  box-shadow: 0 0 65px rgba(214,173,85,.13);
+  z-index: 2;
+}
+
+.graphic-core span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.graphic-core small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-top: 7px;
+  color: #b9c6d7;
+}
+
+.graphic-node {
+  position: absolute;
+  background: #132c47;
+  border: 1px solid rgba(214,173,85,.3);
+  padding: 11px 15px;
+  border-radius: 5px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.graphic-node span {
+  color: var(--gold);
+  margin-right: 7px;
+}
+
+.node-one {
+  top: 35px;
+  right: 0;
+}
+
+.node-two {
+  bottom: 45px;
+  left: 0;
+}
+
+.node-three {
+  bottom: 35px;
+  right: 0;
+}
+
+/* SECTION COMMON */
+
+.section {
+  padding: 90px 0;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+.section-label {
+  color: #b38a35;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px, 4vw, 40px);
+  color: var(--navy);
+  margin-bottom: 17px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* SOLUTIONS */
+
+.solutions {
+  background: var(--light);
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.solution-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: .3s;
+}
+
+.solution-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(8,22,41,.07);
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #edf2f8;
+  border-radius: 10px;
+  color: #b38a35;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.solution-card h3 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.solution-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: var(--radius);
+}
+
+.service-number {
+  color: var(--gold);
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.service-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* DATA AND AI */
+
+.data-section {
+  background: var(--navy);
+  color: white;
+}
+
+.data-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.data-section .section-heading h2 {
+  color: white;
+}
+
+.data-section .section-heading p {
+  color: #b9c6d7;
+}
+
+.data-list {
+  list-style: none;
+}
+
+.data-list li {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  font-size: 14px;
+  color: #d5deea;
+}
+
+.data-list li span {
+  color: var(--gold);
+  margin-right: 12px;
+}
+
+.data-panel {
+  background: #102944;
+  border: 1px solid rgba(214,173,85,.25);
+  border-radius: 12px;
+  padding: 35px;
+}
+
+.data-panel h3 {
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.data-step {
+  background: #183754;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.data-step span {
+  color: var(--gold);
+  margin-right: 12px;
+}
+
+/* PACKAGES */
+
+.packages {
+  background: var(--light);
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.package-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.package-card h3 {
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.package-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.package-card ul {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.package-card li {
+  font-size: 13px;
+  padding: 7px 0;
+  color: var(--text);
+}
+
+.package-card li::before {
+  content: "✓";
+  color: #b38a35;
+  font-weight: bold;
+  margin-right: 9px;
+}
+
+.package-link {
+  display: inline-block;
+  font-size: 13px;
+  color: #9b752a;
+  font-weight: 700;
+}
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-panel {
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 40px;
+}
+
+.about-panel .monogram {
+  font-family: 'Manrope', sans-serif;
+  font-size: 65px;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.about-panel p {
+  color: #b9c6d7;
+  font-size: 14px;
+}
+
+.about-content h2 {
+  color: var(--navy);
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.founder {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.founder strong {
+  color: var(--navy);
+  display: block;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--light);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 50px;
+}
+
+.contact-info h2 {
+  color: var(--navy);
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.contact-item strong {
+  color: var(--navy);
+  display: block;
+}
+
+.contact-form {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.contact-form h3 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 7px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #06111f;
+  color: white;
+  padding: 45px 0 20px;
+}
+
+.footer-layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-bottom: 30px;
+}
+
+.footer h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.footer p {
+  font-size: 12px;
+  color: #aab8ca;
+  max-width: 420px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #c4cfdd;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 20px;
+  text-align: center;
+  color: #8c9bad;
+  font-size: 11px;
+}
+
+.footer-bottom strong {
+  color: var(--gold);
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #168b57;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 900;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+    background: var(--navy);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+
+  .navigation.active {
+    display: flex;
+  }
+
+  .hero-layout,
+  .data-layout,
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero-graphic {
+    min-height: 310px;
+  }
+
+  .solution-grid,
+  .service-grid,
+  .package-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media(max-width: 550px) {
+
+  .brand-logo {
+    width: 130px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-graphic {
+    transform: scale(.85);
+    margin: -20px 0;
+  }
+
+  .solution-grid,
+  .service-grid,
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .about-panel {
+    padding: 28px;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: 12px;
+  }
+
+}
+</style>
 </head>
 
 <body>
@@ -27,12 +865,14 @@
   <div class="container nav-wrap">
 
     <a class="brand" href="#home" aria-label="Moro Digital Home">
-      <img src="logo.png" alt="Moro Digital Logo" class="brand-logo">
+      <img src="logo.png" alt="Moro Digital Logo" class="brand-logo"
+           onerror="this.style.display='none'">
     </a>
 
     <button class="menu-toggle" id="menuToggle"
       aria-label="Toggle navigation"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="navigation">
       <span></span>
       <span></span>
       <span></span>
@@ -52,11 +892,9 @@
 
 <main>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero" id="home">
-
-  <div class="hero-glow"></div>
 
   <div class="container hero-layout">
 
@@ -79,7 +917,6 @@
       </p>
 
       <div class="hero-actions">
-
         <a href="#services" class="btn btn-gold">
           Explore our services ↗
         </a>
@@ -87,7 +924,6 @@
         <a href="#contact" class="btn btn-outline">
           Request IT support
         </a>
-
       </div>
 
       <div class="hero-caption">
@@ -113,4 +949,518 @@
       </div>
 
       <div class="graphic-node node-two">
-        <span>02
+        <span>02</span> NETWORKS
+      </div>
+
+      <div class="graphic-node node-three">
+        <span>03</span> INNOVATION
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SOLUTIONS -->
+
+<section class="section solutions" id="solutions">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">WHAT WE DO</div>
+      <h2>Technology solutions for a connected future.</h2>
+      <p>
+        We focus on practical digital capabilities that help
+        businesses and organisations operate more effectively.
+      </p>
+    </div>
+
+    <div class="solution-grid">
+
+      <article class="solution-card">
+        <div class="card-icon">⌘</div>
+        <h3>Technology Support</h3>
+        <p>
+          Computer maintenance, troubleshooting, hardware support
+          and reliable IT assistance.
+        </p>
+      </article>
+
+      <article class="solution-card">
+        <div class="card-icon">▦</div>
+        <h3>Data Management</h3>
+        <p>
+          Organising, processing, managing and transforming
+          raw information into useful business data.
+        </p>
+      </article>
+
+      <article class="solution-card">
+        <div class="card-icon">◎</div>
+        <h3>Digital Innovation</h3>
+        <p>
+          Exploring intelligent technologies, automation
+          and emerging digital opportunities.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">OUR CAPABILITIES</div>
+      <h2>Integrated IT and digital services.</h2>
+      <p>
+        Practical technology services designed to support
+        business operations and digital development.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <div class="service-number">01</div>
+        <h3>IT Support & Maintenance</h3>
+        <p>
+          Computer troubleshooting, hardware maintenance,
+          software installation, upgrades and technical support.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">02</div>
+        <h3>Networking Solutions</h3>
+        <p>
+          Network installation assistance, Wi-Fi configuration,
+          connectivity troubleshooting and network maintenance.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">03</div>
+        <h3>Data Management</h3>
+        <p>
+          Data collection, data entry, validation, organisation,
+          processing and digital record management.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">04</div>
+        <h3>Cybersecurity</h3>
+        <p>
+          Basic security assessments, endpoint protection,
+          account security, backup planning and security awareness.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">05</div>
+        <h3>AI & Automation</h3>
+        <p>
+          Exploring AI assistants, intelligent agents,
+          workflow automation and business productivity solutions.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-number">06</div>
+        <h3>Cloud Infrastructure</h3>
+        <p>
+          Cloud readiness, storage management, backup planning,
+          infrastructure consultancy and technical support.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DATA AND AI -->
+
+<section class="section data-section" id="data">
+
+  <div class="container data-layout">
+
+    <div>
+
+      <div class="section-heading">
+
+        <div class="section-label">DATA & INTELLIGENCE</div>
+
+        <h2>Transforming raw data into meaningful information.</h2>
+
+        <p>
+          Data is an important resource for modern organisations.
+          Moro Digital aims to help businesses organise information,
+          improve data accessibility and explore intelligent
+          digital technologies.
+        </p>
+
+      </div>
+
+      <ul class="data-list">
+        <li><span>01</span> Structured data collection</li>
+        <li><span>02</span> Data validation and processing</li>
+        <li><span>03</span> Digital records management</li>
+        <li><span>04</span> Reporting and information systems</li>
+        <li><span>05</span> AI-assisted business workflows</li>
+      </ul>
+
+    </div>
+
+    <div class="data-panel">
+
+      <h3>Our Data Workflow</h3>
+
+      <div class="data-step">
+        <span>01</span> Raw Data Collection
+      </div>
+
+      <div class="data-step">
+        <span>02</span> Validation & Processing
+      </div>
+
+      <div class="data-step">
+        <span>03</span> Structured Information
+      </div>
+
+      <div class="data-step">
+        <span>04</span> Insights & Reporting
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PACKAGES -->
+
+<section class="section packages">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">BUSINESS SERVICES</div>
+      <h2>Practical support for different business needs.</h2>
+      <p>
+        Our service categories are designed to help organisations
+        identify the technology support they require.
+      </p>
+    </div>
+
+    <div class="package-grid">
+
+      <article class="package-card">
+        <h3>IT Essentials</h3>
+        <p>Technology support for everyday business operations.</p>
+        <ul>
+          <li>Computer maintenance</li>
+          <li>Hardware troubleshooting</li>
+          <li>Software installation</li>
+          <li>IT technical support</li>
+        </ul>
+        <a class="package-link" href="#contact">Enquire about IT support ↗</a>
+      </article>
+
+      <article class="package-card">
+        <h3>Business Digital</h3>
+        <p>Digital capabilities for improved business productivity.</p>
+        <ul>
+          <li>Data management</li>
+          <li>Network support</li>
+          <li>Digital records</li>
+          <li>Automation consultancy</li>
+        </ul>
+        <a class="package-link" href="#contact">Discuss your requirements ↗</a>
+      </article>
+
+      <article class="package-card">
+        <h3>Digital Infrastructure</h3>
+        <p>Technology planning and infrastructure support.</p>
+        <ul>
+          <li>Cybersecurity guidance</li>
+          <li>Cloud readiness</li>
+          <li>Backup planning</li>
+          <li>Technology consultancy</li>
+        </ul>
+        <a class="package-link" href="#contact">Explore possibilities ↗</a>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+  <div class="container about-layout">
+
+    <div class="about-panel">
+
+      <div class="monogram">M.</div>
+
+      <h3>Moro Digital</h3>
+
+      <p>
+        Technology • Data • Innovation
+      </p>
+
+      <br>
+
+      <p>
+        An independent Papua New Guinea technology and
+        digital solutions business.
+      </p>
+
+    </div>
+
+    <div class="about-content">
+
+      <div class="section-label">ABOUT MORO DIGITAL</div>
+
+      <h2>Building digital capabilities for Papua New Guinea.</h2>
+
+      <p>
+        Moro Digital is an independent technology and digital
+        solutions initiative focused on IT services, data management,
+        networking, cybersecurity and emerging technologies.
+      </p>
+
+      <p>
+        Our vision is to contribute to Papua New Guinea's digital
+        development by helping businesses and organisations
+        understand, adopt and benefit from technology.
+      </p>
+
+      <p>
+        We believe technology should be practical, accessible
+        and valuable to the communities and organisations it serves.
+      </p>
+
+      <div class="founder">
+        <strong>Sakias Moro</strong>
+        <span>Founder | Moro Digital</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+  <div class="container contact-layout">
+
+    <div class="contact-info">
+
+      <div class="section-label">LET'S CONNECT</div>
+
+      <h2>Let's discuss your technology needs.</h2>
+
+      <p>
+        Whether you require IT assistance, data management support
+        or technology consultancy, contact Moro Digital.
+      </p>
+
+      <div class="contact-item">
+        <strong>Phone / WhatsApp</strong>
+        +675 78336234
+      </div>
+
+      <div class="contact-item">
+        <strong>Email</strong>
+        laiamsakiasmoro@gmail.com
+      </div>
+
+      <div class="contact-item">
+        <strong>Location</strong>
+        Port Moresby, Papua New Guinea
+      </div>
+
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+      <h3>Send an enquiry</h3>
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name"
+        placeholder="Enter your name" required maxlength="100">
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email"
+        placeholder="Enter your email" required maxlength="150">
+
+      <label for="service">Service required</label>
+      <select id="service" name="service" required>
+        <option value="">Select a service</option>
+        <option>IT Support & Maintenance</option>
+        <option>Networking Solutions</option>
+        <option>Data Management</option>
+        <option>Cybersecurity</option>
+        <option>AI & Automation</option>
+        <option>Cloud Infrastructure</option>
+        <option>Technology Consultancy</option>
+        <option>Other Enquiry</option>
+      </select>
+
+      <label for="message">Your message</label>
+      <textarea id="message" name="message"
+        placeholder="Tell us about your requirements..."
+        required maxlength="2000"></textarea>
+
+      <button type="submit" class="btn btn-gold">
+        Send enquiry ↗
+      </button>
+
+      <p style="font-size:11px;margin-top:12px;color:#718096;">
+        Submitting opens your email application. Your enquiry is
+        not stored on this website.
+      </p>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-layout">
+
+      <div>
+        <h3>MORO DIGITAL</h3>
+
+        <p>
+          Technology • Data • Innovation.
+          Empowering PNG through digital technology,
+          data management, IT solutions and innovative infrastructure.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      © <span id="year"></span> <strong>Moro Digital</strong>.
+      All rights reserved.
+
+      <br>
+
+      CONNECT • INNOVATE • GROW
+
+    </div>
+
+  </div>
+
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/67578336234"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact Moro Digital on WhatsApp">
+  WhatsApp ↗
+</a>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", function() {
+
+  const isOpen = navigation.classList.toggle("active");
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
+document.querySelectorAll(".navigation a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+
+    navigation.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !service || !message) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const subject = encodeURIComponent("Moro Digital Service Enquiry");
+
+  const body = encodeURIComponent(
+    "New enquiry for Moro Digital\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n\n" +
+    "Message:\n" + message
+  );
+
+  window.location.href =
+    "mailto:laiamsakiasmoro@gmail.com?subject=" +
+    subject + "&body=" + body;
+
+});
+
+/* AUTOMATIC COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
